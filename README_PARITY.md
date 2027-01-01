@@ -11,9 +11,9 @@ Upstream `Evaluation/10.eval_model.py` constructs the exact system/user prompts 
    - **Deleted-key verification bug (55/400 samples)**: Upstream `apply_change(..., "delete")` removes keys, then the subsequent check (`if isinstance(cur, dict) and k in cur:`) fails on every `removed` entry because the key no longer exists.
    - **Dotted dictionary keys (2/400 samples)**: `translations["terms.of.service"]` and `technical_indicators["7203.T"]` / `trend_analysis_results["7203.T"]` split incorrectly on `.`.
 
-`Evaluation/run_parity_original.py` preserves upstream `Evaluation/10.eval_model.py`'s **exact byte-identical system and user prompts**, supports modern OpenAI-compatible parameters (`--reasoning-effort`, `--max-completion-tokens`, optional `--temperature`), and reports **both**:
-- `--verifier-mode corrected` (full post-state equality `pred_cfg == cfg_after` + dotted-key path support; 400/400 Oracle = 100%), and
-- `--verifier-mode upstream` (unmodified upstream `Evaluation/10.eval_model.py:422-436` verification loop for transparent baseline comparison).
+`Evaluation/run_parity_original.py` preserves upstream `Evaluation/10.eval_model.py`'s **exact byte-identical system and user prompts**, supports modern OpenAI-compatible parameters (`--reasoning-effort`, `--max-completion-tokens`, optional `--temperature`), and computes **both** metrics on every run:
+- **Corrected full post-state scoring** (`pred_cfg == cfg_after` + dotted-key path support; 400/400 Oracle = 100%), and
+- **Unmodified upstream scoring** (`Evaluation/10.eval_model.py:368-384` verification loop for transparent baseline comparison).
 
 ## Reproduction
 
